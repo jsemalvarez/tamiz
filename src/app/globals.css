@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* El modo oscuro lo decide el atributo data-tema de <html> (ver layout.tsx y boton-tema.tsx). */
+@custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
+:root {
+  color-scheme: light;
+
+  --fondo: #fafaf9;
+  --superficie: #ffffff;
+  --superficie-2: #f5f5f4;
+  --borde: #e7e5e4;
+  --borde-fuerte: #d6d3d1;
+  --texto: #1c1917;
+  --texto-suave: #44403c;
+  --texto-tenue: #6f6a66;
+  --acento: #4f46e5;
+
+  --vale-fondo: #ecfdf5;
+  --vale-borde: #a7f3d0;
+  --vale-texto: #065f46;
+  --vale-punto: #10b981;
+
+  --reservas-fondo: #fffbeb;
+  --reservas-borde: #fde68a;
+  --reservas-texto: #92400e;
+  --reservas-punto: #f59e0b;
+
+  --descartado-fondo: #fef2f2;
+  --descartado-borde: #fecaca;
+  --descartado-texto: #991b1b;
+  --descartado-punto: #ef4444;
+}
+
+[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --fondo: #0c0a09;
+  --superficie: #161412;
+  --superficie-2: #1f1c1a;
+  --borde: #2a2624;
+  --borde-fuerte: #44403c;
+  --texto: #f5f5f4;
+  --texto-suave: #d6d3d1;
+  --texto-tenue: #a8a29e;
+  --acento: #a5b4fc;
+
+  --vale-fondo: #064e3b40;
+  --vale-borde: #065f46;
+  --vale-texto: #6ee7b7;
+  --vale-punto: #34d399;
+
+  --reservas-fondo: #78350f40;
+  --reservas-borde: #92400e;
+  --reservas-texto: #fcd34d;
+  --reservas-punto: #fbbf24;
+
+  --descartado-fondo: #7f1d1d40;
+  --descartado-borde: #991b1b;
+  --descartado-texto: #fca5a5;
+  --descartado-punto: #f87171;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-texto: var(--texto);
+  --color-suave: var(--texto-suave);
+  --color-tenue: var(--texto-tenue);
+  --color-acento: var(--acento);
+
+  --color-vale-fondo: var(--vale-fondo);
+  --color-vale-borde: var(--vale-borde);
+  --color-vale-texto: var(--vale-texto);
+  --color-vale-punto: var(--vale-punto);
+  --color-reservas-fondo: var(--reservas-fondo);
+  --color-reservas-borde: var(--reservas-borde);
+  --color-reservas-texto: var(--reservas-texto);
+  --color-reservas-punto: var(--reservas-punto);
+  --color-descartado-fondo: var(--descartado-fondo);
+  --color-descartado-borde: var(--descartado-borde);
+  --color-descartado-texto: var(--descartado-texto);
+  --color-descartado-punto: var(--descartado-punto);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--acento) 25%, transparent);
+  }
+}
